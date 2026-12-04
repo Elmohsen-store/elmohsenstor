@@ -629,15 +629,30 @@ const db=window.supabaseClient;const $=id=>document.getElementById(id);const Q=n
 }
 let buyingNow=false;
 async function buyNow(id){
- if(buyingNow)return;
+ if(buyingNow)return false;
  buyingNow=true;
- const btn=[...document.querySelectorAll('.product-detail-info button')].find(b=>b.textContent.includes('شراء الآن'));
+ const btn=[...document.querySelectorAll('.product-detail-info .buy-product-now, .product-detail-info button')].find(b=>b.textContent.includes('شراء الآن'));
+ const oldText=btn?.textContent;
  if(btn){btn.disabled=true;btn.textContent='جارٍ التجهيز...';}
  try{
-  const ok=await add(id);
-  if(ok){const s=await session();location.href=s?'index.html?page=checkout':'index.html?page=login&next='+encodeURIComponent('index.html?page=checkout');}
- }finally{buyingNow=false;if(btn){btn.disabled=false;btn.textContent='شراء الآن';}}
+  const added=await add(id);
+  if(!added)return false;
+  const s=await session();
+  if(s){location.href='index.html?page=checkout';}
+  else {location.href='index.html?page=login&next='+encodeURIComponent('index.html?page=checkout');}
+  return true;
+ }catch(err){
+  console.error('buy now:',err);
+  toast('تعذر بدء الشراء: '+(err?.message||'خطأ غير معروف'));
+  return false;
+ }finally{
+  buyingNow=false;
+  if(btn){btn.disabled=false;btn.textContent=oldText||'شراء الآن';}
+ }
 }
+// تأكيد إتاحة الدوال للأزرار التي تستخدم onclick داخل الصفحات المولّدة ديناميكيًا.
+window.add=add;
+window.buyNow=buyNow;
 async function page(){let p=Q.get('page')||'home';if(p==='login')return loginPage();await sync();if(p==='home')return home();if(p==='product')return product();if(p==='cart')return cartPage();if(p==='checkout')return checkout();if(p==='account')return account();if(p==='buyer')return buyer();if(p==='seller')return seller();if(p==='admin')return admin();
 if(p==='admin-orders')return adminOrders();
 if(p==='admin-products')return adminProducts();
