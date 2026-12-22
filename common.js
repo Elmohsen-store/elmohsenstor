@@ -13,24 +13,35 @@ function closeSideMenu(){document.body.classList.remove('menu-open')}
 async function home(){
  layout('المحسن ستور');
  document.querySelector('main').innerHTML=`
- <header class="mobile-store-header">
-   <div class="store-welcome"><span>أهلاً بك في</span><strong>المحسن ستور</strong></div>
-   <div class="store-head-actions"><a href="cart.html" aria-label="السلة">🛒</a><a href="account.html" aria-label="حسابي">👤</a></div>
-   <label class="store-search"><span>⌕</span><input id="search" placeholder="ابحث عن قطعة أو كمبيوتر..." oninput="filterProducts(this.value)"></label>
- </header>
- <section class="store-categories-section">
-   <div class="store-section-heading"><h2>تسوق حسب القسم</h2><span>اختر القسم المناسب</span></div>
-   <div class="store-category-grid">
-     <button class="store-category" data-category="gpu" onclick="renderStoreCategory('gpu',this)"><span>🎮</span><b>كروت شاشة</b></button>
-     <button class="store-category" data-category="motherboard" onclick="renderStoreCategory('motherboard',this)"><span>🧩</span><b>لوحات أم</b></button>
-     <button class="store-category" data-category="psu" onclick="renderStoreCategory('psu',this)"><span>⚡</span><b>باور سبلاي</b></button>
-     <button class="store-category" data-category="ram" onclick="renderStoreCategory('ram',this)"><span>💾</span><b>رامات</b></button>
-     <button class="store-category" data-category="storage" onclick="renderStoreCategory('storage',this)"><span>🗄️</span><b>هاردات</b></button>
-     <button class="store-category" data-category="pc" onclick="renderStoreCategory('pc',this)"><span>🖥️</span><b>كمبيوترات كاملة</b></button>
-   </div>
- </section>
- <section class="store-promo"><div><span class="promo-kicker">كل احتياجات جهازك في مكان واحد</span><h1>طوّر جهازك مع المحسن ستور</h1><p>قطع كمبيوتر وتجميعات تناسب احتياجك.</p><a href="#products">تصفح المنتجات ←</a></div><div class="promo-art">🖥️</div></section>
- <section class="store-products-section" id="products"><div class="store-section-heading"><h2 id="store-products-title">أحدث المنتجات</h2><span id="product-count"></span></div><div id="products-grid" class="product-grid"></div></section>
+ <div class="store-home">
+   <header class="mobile-store-header">
+     <div class="store-welcome"><span>أهلاً بيك 👋</span><strong>المحسن ستور</strong><small>كل قطع الكمبيوتر اللي بتدور عليها</small></div>
+     <div class="store-head-actions">
+       <a href="cart.html" aria-label="السلة" title="السلة">🛒</a>
+       <a href="account.html" aria-label="حسابي" title="حسابي">♙</a>
+     </div>
+     <label class="store-search"><span>⌕</span><input id="search" placeholder="بتدور على إيه؟ ابحث هنا..." oninput="filterProducts(this.value)"><span class="search-hint">بحث</span></label>
+   </header>
+   <section class="store-categories-section" id="categories">
+     <div class="store-section-heading"><div><h2>الأقسام</h2><p>اختار القسم وشوف المنتجات</p></div><span class="section-arrow">اسحب للمزيد ←</span></div>
+     <div class="store-category-scroll">
+       <button class="store-category" data-category="gpu" onclick="renderStoreCategory('gpu',this)"><span class="category-icon">🎮</span><b>كروت شاشة</b></button>
+       <button class="store-category" data-category="motherboard" onclick="renderStoreCategory('motherboard',this)"><span class="category-icon">🧩</span><b>لوحات أم</b></button>
+       <button class="store-category" data-category="psu" onclick="renderStoreCategory('psu',this)"><span class="category-icon">⚡</span><b>باور سبلاي</b></button>
+       <button class="store-category" data-category="ram" onclick="renderStoreCategory('ram',this)"><span class="category-icon">💾</span><b>رامات</b></button>
+       <button class="store-category" data-category="storage" onclick="renderStoreCategory('storage',this)"><span class="category-icon">🗄️</span><b>هاردات</b></button>
+       <button class="store-category" data-category="pc" onclick="renderStoreCategory('pc',this)"><span class="category-icon">🖥️</span><b>كمبيوترات كاملة</b></button>
+     </div>
+   </section>
+   <section class="store-promo">
+     <div class="promo-copy"><span class="promo-kicker">💻 كل احتياجات جهازك في مكان واحد</span><h1>جهّز جهازك<br>بأفضل الاختيارات</h1><p>قطع كمبيوتر وتجميعات بأسعار مناسبة.</p><a href="#products">اكتشف المنتجات <span>←</span></a></div>
+     <div class="promo-art" aria-hidden="true"><div class="promo-orbit"></div><span>🖥️</span><i>⚡</i></div>
+   </section>
+   <section class="store-products-section" id="products">
+     <div class="store-section-heading"><div><h2 id="store-products-title">أحدث المنتجات</h2><p>اختيارات مميزة من المحسن ستور</p></div><span id="product-count"></span></div>
+     <div id="products-grid" class="product-grid"></div>
+   </section>
+ </div>
  <nav class="mobile-bottom-nav" aria-label="التنقل الرئيسي">
    <a class="active" href="index.html"><span>⌂</span><b>الرئيسية</b></a>
    <a href="cart.html"><span>🛒</span><b>السلة</b></a>
