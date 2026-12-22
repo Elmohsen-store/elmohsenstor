@@ -3,9 +3,6 @@
   "name": "almohsen-store",
   "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "build": "mkdir -p www && cp *.html *.js *.css www/ && for d in assets images uploads; do if [ -d \"$d\" ]; then cp -R \"$d\" www/; fi; done"
-  },
   "dependencies": {
     "@capacitor/core": "latest",
     "@capacitor/android": "latest"
