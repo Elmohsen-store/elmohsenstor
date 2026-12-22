@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.almohsen.store",
+  "appName": "Al Mohsen Store",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
